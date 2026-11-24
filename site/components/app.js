@@ -1503,6 +1503,57 @@ Humid heat spell ${q.h}%`})]}));
   });
   setSlider();
   slider.addEventListener("input", () => { if (isMonth()) S.m = +slider.value; else if (isYear()) S.y = +slider.value; else S.k = +slider.value; render(false); });
+  // ---------- what the chosen layer is, in a small panel opened by the "i" button beside the layer menu
+  const lastMonth = () => monthName(NM - 1), yrs = () => `${Y0} to ${Y0 + NY - 1}`;
+  const LAYERINFO = {
+    sev: () => ({title: "Heat spell severity, by day", what: "Each grid cell takes the colour of its class on the chosen day: in a heat spell, severe, or extreme. White is sea.",
+      count: "A heat spell is three or more days in a row when the three-day average temperature is in the top tenth for the date and above the place's median for the year, or in the top twentieth of the whole year. A spell day is severe when it is among roughly the hottest 1 day in 20 for that time of year in 1991 to 2020, and extreme among the hottest 1 in 100. A cell is shown in a spell from its third day.",
+      slider: "Moves one day at a time through the period chosen in the menu above it: the latest year of data, or one of the past events.",
+      under: "The full story of the chosen place on that day: how much of it was in heat, how long the event has lasted, how it ranks, where inside the place the heat sat, and the long-term trend."}),
+    severe: () => ({title: "Severe days in a year", what: "For the chosen year, each grid cell is coloured by the number of days it was severe or extreme.",
+      count: "A day is counted by its own class, from the first day of a spell. The daily map only shows a spell from its third day, so these counts run a little higher than the area figures elsewhere on the page.",
+      slider: `Moves one year at a time, ${yrs()}. Only complete years are shown.`,
+      under: "How much of the year's heat was of the stronger kind: a cut across the place, its provinces or districts ranked, and the year set against the one before."}),
+    spell: () => ({title: "Heat spell days in a year", what: "For the chosen year, each grid cell is coloured by the number of days it was in a heat spell of any class.",
+      count: "A day is counted from the first day of a spell. The daily map only shows a spell from its third day, so these counts run a little higher than the area figures elsewhere on the page.",
+      slider: `Moves one year at a time, ${yrs()}. Only complete years are shown.`,
+      under: "The year as a ring calendar, every year since 1979 as a row of stripes you can click, and how evenly the heat was spread over the place."}),
+    msevere: () => ({title: "Severe days in a month", what: "For the chosen month, each grid cell is coloured by the number of days it was severe or extreme.",
+      count: "A day is counted by its own class, from the first day of a spell, so counts run a little higher than the area figures elsewhere on the page.",
+      slider: `Moves one month at a time, from January 1979 to ${lastMonth()}. Only complete months are shown.`,
+      under: "The month as a wall calendar, day by day, the month against its usual range, and its widest days."}),
+    mspell: () => ({title: "Heat spell days in a month", what: "For the chosen month, each grid cell is coloured by the number of days it was in a heat spell of any class.",
+      count: "A day is counted from the first day of a spell, so counts run a little higher than the area figures elsewhere on the page.",
+      slider: `Moves one month at a time, from January 1979 to ${lastMonth()}. Only complete months are shown.`,
+      under: "Every month since 1979 in one grid you can click, every month of the same name set side by side, and the heaviest months on record."}),
+    season: () => ({title: "Season status", what: `Where the heat stands in the week to ${fmt(T - 1)}, compared with the eleven weeks before it.`,
+      count: "A cell counts for a week when it was in a heat spell on at least one day of it. New: in a spell this week and in none of the eleven weeks before. Again: in one this week, after a break. Still: also in one the week before, darker for more weeks in a row. Just ended: in one the week before, not this week.",
+      slider: "This map does not change with the slider. It always describes the latest twelve weeks of data.",
+      under: "The land area of the place in 100 squares by status, how many weeks in a row the heat has gone on, and small maps week by week.",
+      care: "This grouping is the project's own and has not been tested on documented events."}),
+    trend: () => ({title: "Trend in heat spell days", what: `The change in heat spell days per year over ${yrs()}, in days per decade. Orange is more, blue is fewer, grey is no trend that passes the test.`,
+      count: "Worked out on blocks of 3 by 3 grid cells. A block is coloured only where a Mann-Kendall test passes twice, plainly and after allowing for one year resembling the next, at a false discovery rate of 10%.",
+      slider: "This map does not change with the slider.",
+      under: "Ten-year averages drawn as steps, which calendar months changed most, and the decades in a table.",
+      care: "The source is a reanalysis whose inputs change over the years, which can add or hide a trend, and the yardstick is fixed on 1991 to 2020."}),
+    humid: () => ({title: "Humid heat spell (experimental)", what: "Each grid cell is marked when it is in a humid heat spell on the chosen day. It is a yes or no reading with no severity.",
+      count: "A humid heat spell is the third day or later of a run when heat and humidity together were unusual for the date, judged against 1991 to 2020.",
+      slider: "Moves one day at a time through the period chosen in the menu above it.",
+      under: "Heat spell and humid heat set back to back, one measure against the other day by day, and the widest humid heat days.",
+      care: "Experimental. The humidity record in the source data drifts, so recent years are flagged more often for reasons that are partly not climate. It is not a wet-bulb temperature and takes no part in the status, the events or the ranks."}),
+  };
+  const ibtn = $("layerinfo"), pop = $("layerpop");
+  const fillInfo = () => {
+    const q = (LAYERINFO[$("layer").value] || LAYERINFO.sev)();          // the menu's own value: this can run before the layer change is applied
+    pop.innerHTML = `<button type="button" class="x" aria-label="Close">×</button><h4>${esc(q.title)}</h4><p>${esc(q.what)}</p><p><b>How it is counted.</b> ${esc(q.count)}</p><p><b>The slider.</b> ${esc(q.slider)}</p><p><b>Under the map.</b> ${esc(q.under)}</p>${q.care ? `<p class="care">${esc(q.care)}</p>` : ""}`;
+    pop.querySelector(".x").addEventListener("click", () => showInfo(false, true));
+  };
+  const showInfo = (on, refocus) => { if (on) fillInfo(); pop.hidden = !on; ibtn.setAttribute("aria-expanded", String(on)); if (!on && refocus) ibtn.focus(); };
+  ibtn.addEventListener("click", (ev) => { ev.stopPropagation(); showInfo(pop.hidden); });
+  pop.addEventListener("click", (ev) => ev.stopPropagation());
+  document.addEventListener("click", () => { if (!pop.hidden) showInfo(false); });
+  document.addEventListener("keydown", (ev) => { if (ev.key === "Escape" && !pop.hidden) showInfo(false, true); });
+  $("layer").addEventListener("change", () => { if (!pop.hidden) fillInfo(); });
   $("layer").addEventListener("change", () => { S.layer = $("layer").value; setSlider(); render(true); });   // the story under the map follows the layer
   $("dsel").addEventListener("change", () => {
     if ($("dsel").value === "") return;
