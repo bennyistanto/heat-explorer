@@ -67,6 +67,16 @@ title: Heat Explorer
 .pin.on {display: flex;}
 .pin b {color: var(--ink); font-size: 14px;}
 .pin button {margin-left: auto; font: inherit; border: 1px solid var(--rule); background: #fff; border-radius: 6px; padding: 2px 10px; cursor: pointer;}
+.infowrap {position: relative; display: inline-flex; margin-left: -6px;}
+.ibtn {width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--ink-2); background: var(--panel); color: var(--ink-2); font: italic 700 13px/1 Georgia, "Times New Roman", serif; padding: 0; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;}
+.ibtn:hover, .ibtn[aria-expanded="true"] {background: var(--ink); border-color: var(--ink); color: #fff;}
+.ibtn:focus-visible {outline: 2px solid var(--c2); outline-offset: 2px;}
+.pop {position: absolute; top: 30px; left: -120px; z-index: 20; width: min(420px, calc(100vw - 32px)); background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.16); padding: 14px 16px 12px; font-size: 13px; line-height: 1.45; color: var(--ink);}
+.pop h4 {margin: 0 26px 6px 0; font-size: 15px; font-weight: 650;}
+.pop p {margin: 0 0 7px; max-width: none;}
+.pop p b {font-weight: 600;}
+.pop .care {background: #fff3c4; color: #5b4a00; border-radius: 6px; padding: 6px 8px; margin-top: 8px;}
+.pop .x {position: absolute; top: 8px; right: 8px; border: 0; background: none; font-size: 18px; line-height: 1; color: var(--ink-2); cursor: pointer; padding: 4px 6px;}
 .controls input {font: inherit; font-size: 13px; padding: 4px 8px; border: 1px solid var(--rule); border-radius: 6px; width: 190px;}
 .herepin {width: 16px; height: 16px; border-radius: 2px; background: #fff; border: 3px solid #0b0b0b; box-shadow: 0 0 0 2px #fff;}
 .screen footer {border-top: 1px solid var(--rule); padding: 10px 16px; display: flex; gap: 16px; align-items: center;}
@@ -166,6 +176,7 @@ table.ev tr.cur {background: #fdf1e7; font-weight: 600;}
   .slider {position: static; width: auto; margin: 0 12px 10px;}
   .screen aside {border-left: 0; border-top: 1px solid var(--rule);}
   .screen footer {flex-direction: column; align-items: flex-start;}
+  .pop {position: fixed; top: 96px; left: 16px;}
   .frames {grid-template-columns: repeat(2, 1fr);}
 }
 </style>
@@ -181,6 +192,8 @@ table.ev tr.cur {background: #fdf1e7; font-weight: 600;}
       <label>Layer
         <select id="layer" aria-label="Map layer"><option value="sev">Heat spell severity, by day</option><option value="severe">Severe days in a year</option><option value="spell">Heat spell days in a year</option><option value="msevere">Severe days in a month</option><option value="mspell">Heat spell days in a month</option><option value="season">Season status, latest 12 weeks of data</option><option value="trend">Trend in heat spell days</option><option value="humid">Humid heat spell (experimental)</option></select>
       </label>
+      <span class="infowrap"><button type="button" class="ibtn" id="layerinfo" aria-label="About the chosen map layer" aria-expanded="false" aria-controls="layerpop">i</button>
+        <div class="pop" id="layerpop" role="dialog" aria-label="About the chosen map layer" hidden></div></span>
       <span class="ctl">Summarise by
         <span class="seg" id="levels" role="group" aria-label="Admin level"><button data-level="adm0" aria-pressed="false">Country</button><button data-level="adm1" aria-pressed="true">Province</button><button data-level="adm2" aria-pressed="false">District</button></span>
       </span>
