@@ -1,5 +1,5 @@
 Checks on E:/temp/agera5/derived-products/heat-explorer/v1/admin/series.zarr. Produced by pipeline/check_admin.py
-17471 days, 1979-01-01 to 2026-10-31
+17514 days, 1979-01-01 to 2026-12-13
 
 1. Values
    adm0: 318 units, 256 with land cells; unit-days out of range or out of order: 0
@@ -51,6 +51,6 @@ Checks on E:/temp/agera5/derived-products/heat-explorer/v1/admin/series.zarr. Pr
    British Columbia   2021-06-22..2021-07-15  series   56.5  computed from the cells in 02_revisit.py   56.5  same
    New South Wales    2019-12-18..2020-01-10  series   38.8  computed from the cells in 02_revisit.py   38.8  same
 
-5. Size on disk: 0.34 GB
+5. Size on disk: 0.35 GB
 
 RESULT: ALL CHECKS PASS

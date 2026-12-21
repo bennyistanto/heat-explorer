@@ -1,5 +1,5 @@
 Checks on E:/temp/agera5/derived-products/heat-explorer/v1/heat_state.zarr. Produced by pipeline/check_global.py
-detector version 1.0; 17471 days, 1979-01-01 to 2026-10-31
+detector version 1.0; 17514 days, 1979-01-01 to 2026-12-13
 
 1. Land cells in the store: 2,395,758 (AgERA5 land cells measured earlier: 2,395,758). Declined by the detector: 0
 
