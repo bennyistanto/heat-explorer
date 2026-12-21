@@ -49,7 +49,7 @@ title: Heat Explorer
 .spark h3 {font-size: 12.5px; margin: 0 0 4px; font-weight: 600; color: var(--ink-2);}
 .spark svg {display: block; width: 100%; height: 86px; overflow: visible;}
 .sparkbox {position: relative;}
-.tip {position: absolute; pointer-events: none; background: var(--ink); color: #fff; font-size: 12px; padding: 4px 7px; border-radius: 5px; white-space: nowrap; transform: translate(-50%, -130%); display: none; z-index: 3;}
+.tip {position: fixed; pointer-events: none; background: var(--ink); color: #fff; font-size: 12px; line-height: 1.35; padding: 4px 7px; border-radius: 5px; white-space: normal; max-width: 280px; width: max-content; display: none; z-index: 50;}
 .here, .notes {border-top: 1px solid var(--rule); padding-top: 10px; display: grid; gap: 4px;}
 .hk, .notes {color: var(--ink-2); font-size: 12.5px;}
 .notes b {color: var(--ink); font-weight: 600;}
