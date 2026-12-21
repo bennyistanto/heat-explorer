@@ -613,8 +613,8 @@ export async function start(files) {
     svg.onmousemove = (e) => {
       const r = svg.getBoundingClientRect(), i = Math.max(0, Math.min(n - 1, Math.round((e.clientX - r.left) / r.width * (n - 1))));
       cross.setAttribute("x1", x(i)); cross.setAttribute("x2", x(i)); cross.style.display = "";
-      tip.style.display = "block"; tip.style.left = (x(i) / W * r.width) + "px"; tip.style.top = (y(vals[i]) / Hh * r.height) + "px";
-      tip.textContent = `${fmt(t0 + i)}: ${vals[i]}% of land area in a heat spell` + (sev ? `, ${sev[i]}% severe or extreme` : "");
+      placeTip(tip, r.left + x(i) / W * r.width, r.top + y(vals[i]) / Hh * r.height,
+        `${fmt(t0 + i)}: ${vals[i]}% of land area in a heat spell` + (sev ? `, ${sev[i]}% severe or extreme` : ""));
     };
     svg.onmouseleave = () => { tip.style.display = "none"; cross.style.display = "none"; };
   }
@@ -712,6 +712,16 @@ export async function start(files) {
   }
 
   // ---------- the side panel for the layers other than the daily one: it describes what the map shows, not the chosen date
+  // The tip floats over the page (position: fixed) so the side panel's scroll box cannot clip it;
+  // it wraps at 280 px and is kept inside the window, above the point or below it near the top.
+  function placeTip(tip, cx, cy, text) {
+    tip.textContent = text; tip.style.display = "block";
+    const w = tip.offsetWidth, h = tip.offsetHeight, m = 8;
+    const left = Math.max(m, Math.min(innerWidth - w - m, cx - w / 2));
+    let top = cy - h - 10;
+    if (top < m) top = cy + 14;
+    tip.style.left = left + "px"; tip.style.top = top + "px";
+  }
   function sparkAny(vals, top, tipOf, firstLab, lastLab, topLab) {
     const W = 320, Hh = 86, p = {l: 2, r: 2, t: 6, b: 16}, n = vals.length;
     const x = (i) => p.l + i * (W - p.l - p.r) / Math.max(1, n - 1), y = (v) => p.t + (1 - Math.min(1, v / top)) * (Hh - p.t - p.b);
@@ -727,8 +737,7 @@ export async function start(files) {
     svg.onmousemove = (e) => {
       const r = svg.getBoundingClientRect(), i = Math.max(0, Math.min(n - 1, Math.round((e.clientX - r.left) / r.width * (n - 1))));
       cross.setAttribute("x1", x(i)); cross.setAttribute("x2", x(i)); cross.style.display = "";
-      tip.style.display = "block"; tip.style.left = (x(i) / W * r.width) + "px"; tip.style.top = (y(vals[i]) / Hh * r.height) + "px";
-      tip.textContent = tipOf(i);
+      placeTip(tip, r.left + x(i) / W * r.width, r.top + y(vals[i]) / Hh * r.height, tipOf(i));
     };
     svg.onmouseleave = () => { tip.style.display = "none"; cross.style.display = "none"; };
   }
